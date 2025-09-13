@@ -61,7 +61,7 @@ const prompt = ai.definePrompt({
 Current Fuel Consumption: {{{currentFuelConsumption}}} gallons/month
 Current Mileage: {{{currentMileage}}} miles/month
 Optimized Route Mileage: {{{optimizedRouteMileage}}} miles/month
-Fuel Price: ${{{fuelPrice}}} dollars/gallon
+Fuel Price: {{{fuelPrice}}} dollars/gallon
 
 Calculate potential fuel savings in dollars per month and as a percentage of the current fuel cost.
 Also provide recommendations for improving fuel efficiency and optimizing routing.
