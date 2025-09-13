@@ -17,7 +17,7 @@ import { Separator } from '@/components/ui/separator';
 const links = [
   {
     href: '/',
-    label: 'dashboard',
+    label: 'Dashboard',
     icon: LayoutDashboard,
   },
   {
@@ -75,8 +75,10 @@ export function SidebarNav() {
                 tooltip={link.label}
               >
                 <Link href={link.href}>
-                  <link.icon />
-                  <span className="truncate">{link.label}</span>
+                  <div className="flex items-center gap-2">
+                    <link.icon />
+                    <span className="truncate">{link.label}</span>
+                  </div>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
