@@ -17,7 +17,7 @@ import { Separator } from '@/components/ui/separator';
 const links = [
   {
     href: '/',
-    label: 'Dashboard',
+    label: 'dashboard',
     icon: LayoutDashboard,
   },
   {
