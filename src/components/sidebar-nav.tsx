@@ -76,7 +76,7 @@ export function SidebarNav() {
               >
                 <Link href={link.href}>
                   <link.icon />
-                  <span>{link.label}</span>
+                  <span className="truncate">{link.label}</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
