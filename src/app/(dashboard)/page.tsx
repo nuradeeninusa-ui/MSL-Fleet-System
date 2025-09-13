@@ -14,10 +14,11 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { alerts, vehicles } from '@/lib/data';
-import { Activity, AlertTriangle, Car, Wrench } from 'lucide-react';
+import { Activity, AlertTriangle, Car, Plus, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { VehicleStatus } from '@/lib/types';
 import { MapPlaceholder } from '@/components/map-placeholder';
+import { Button } from '@/components/ui/button';
 
 export default function DashboardPage() {
   const stats = {
@@ -35,6 +36,18 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-8">
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+          <p className="text-muted-foreground">
+            A quick overview of your fleet's status.
+          </p>
+        </div>
+        <Button>
+          <Plus className="mr-2 h-4 w-4" />
+          New Report
+        </Button>
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
