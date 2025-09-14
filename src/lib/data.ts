@@ -257,7 +257,7 @@ export const alerts: Alert[] = [
   export const roles: Role[] = [
     {
       id: 'role-001',
-      role: 'Fleet Manager',
+      role: 'Manager',
       responsibilities: [
         'Oversee the maintenance and repair of all company vehicles.',
         'Manage vehicle-related budgets and expenses.',
@@ -288,7 +288,7 @@ export const alerts: Alert[] = [
     },
     {
       id: 'role-004',
-      role: 'Administrator',
+      role: 'Admin',
       responsibilities: [
         'Manage vehicle documentation, including registrations and insurance.',
         'Handle invoicing and billing for fleet services.',
