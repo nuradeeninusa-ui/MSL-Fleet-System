@@ -63,7 +63,7 @@ import {
                   <TableCell className="text-right">{vehicle.odometer.toLocaleString()} mi</TableCell>
                   <TableCell className="text-right">
                     <Button asChild variant="ghost" size="icon">
-                        <Link href={`/dashboard/vehicles/${vehicle.id}`}>
+                        <Link href={`/vehicles/${vehicle.licensePlate}`}>
                             <ChevronRight className="h-4 w-4" />
                             <span className="sr-only">View Details</span>
                         </Link>

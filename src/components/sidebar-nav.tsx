@@ -15,32 +15,32 @@ import { Separator } from '@/components/ui/separator';
 
 const links = [
   {
-    href: '/dashboard',
+    href: '/',
     label: 'Dashboard',
     icon: LayoutDashboard,
   },
   {
-    href: '/dashboard/vehicles',
+    href: '/vehicles',
     label: 'Vehicles',
     icon: Car,
   },
   {
-    href: '/dashboard/maintenance',
+    href: '/maintenance',
     label: 'Maintenance',
     icon: Wrench,
   },
   {
-    href: '/dashboard/fuel',
+    href: '/fuel',
     label: 'Fuel',
     icon: Fuel,
   },
   {
-    href: '/dashboard/roles',
+    href: '/roles',
     label: 'Roles',
     icon: Users,
   },
   {
-    href: '/dashboard/reports',
+    href: '/reports',
     label: 'Reports',
     icon: FileText,
   },
@@ -71,7 +71,7 @@ export function SidebarNav() {
             <SidebarMenuItem key={link.href}>
               <SidebarMenuButton
                 asChild
-                isActive={pathname.startsWith(link.href)}
+                isActive={pathname === link.href}
                 tooltip={link.label}
               >
                 <Link href={link.href}>

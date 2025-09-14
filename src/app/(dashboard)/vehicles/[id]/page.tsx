@@ -30,7 +30,7 @@ const statusBadgeClasses: Record<VehicleStatus, string> = {
   };
 
 export default function VehicleDetailPage({ params }: { params: { id: string } }) {
-  const vehicle = vehicles.find((v) => v.id === params.id);
+  const vehicle = vehicles.find((v) => v.licensePlate === params.id);
   const vehicleRouteLogs = routeLogs.filter((r) => r.vehicleId === params.id);
 
   if (!vehicle) {
@@ -41,7 +41,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
     <div className="space-y-6">
        <div className="flex items-center gap-4">
         <Button asChild variant="outline" size="icon">
-          <Link href="/dashboard/vehicles">
+          <Link href="/vehicles">
             <ArrowLeft className="h-4 w-4" />
             <span className="sr-only">Back to vehicles</span>
           </Link>
