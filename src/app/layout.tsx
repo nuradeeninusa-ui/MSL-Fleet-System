@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import DashboardLayout from './(dashboard)/layout';
 
 export const metadata: Metadata = {
   title: 'FleetWise',
@@ -22,7 +23,9 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased bg-card">{children}</body>
+      <body className="font-body antialiased bg-card">
+        <DashboardLayout>{children}</DashboardLayout>
+      </body>
     </html>
   );
 }
