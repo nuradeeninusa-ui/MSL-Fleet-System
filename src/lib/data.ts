@@ -69,6 +69,57 @@ export const vehicles: Vehicle[] = [
     fuelLevel: 90,
     odometer: 38765,
   },
+  {
+    id: 'FW-005',
+    driver: 'David Brown',
+    make: 'Ford',
+    model: 'Transit',
+    year: 2023,
+    licensePlate: 'IBD-555KL',
+    vin: '1FTBW1ET4KFA00005',
+    status: 'active',
+    location: {
+      lat: 7.3775,
+      lng: 3.947,
+      address: 'Ibadan, Nigeria',
+    },
+    fuelLevel: 60,
+    odometer: 15321,
+  },
+  {
+    id: 'FW-006',
+    driver: 'Sarah Davis',
+    make: 'Nissan',
+    model: 'NV200',
+    year: 2022,
+    licensePlate: 'ENU-888MN',
+    vin: 'JN8AS2MP2E2000006',
+    status: 'idle',
+    location: {
+      lat: 6.4486,
+      lng: 7.498,
+      address: 'Enugu, Nigeria',
+    },
+    fuelLevel: 80,
+    odometer: 29870,
+  },
+  {
+    id: 'FW-007',
+    driver: 'Chris Miller',
+    make: 'Mercedes-Benz',
+    model: 'Sprinter',
+    year: 2020,
+    licensePlate: 'KAD-222PQ',
+    vin: 'W1VPD7EBXMPA00007',
+    status: 'maintenance',
+    location: {
+      lat: 10.523,
+      lng: 7.4398,
+      address: 'Kaduna, Nigeria',
+    },
+    fuelLevel: 40,
+    odometer: 89450,
+  },
 ];
 
 export const maintenanceTasks: MaintenanceTask[] = [
@@ -137,7 +188,7 @@ export const alerts: Alert[] = [
   export const routeLogs: RouteLog[] = [
     {
         id: 'R-001',
-        vehicleId: 'FW-001',
+        vehicleId: 'LAG-123AB',
         date: '2024-07-04',
         startTime: '08:00 AM',
         endTime: '04:00 PM',
@@ -148,7 +199,7 @@ export const alerts: Alert[] = [
     },
     {
         id: 'R-002',
-        vehicleId: 'FW-001',
+        vehicleId: 'LAG-123AB',
         date: '2024-07-03',
         startTime: '08:05 AM',
         endTime: '04:30 PM',
@@ -159,7 +210,7 @@ export const alerts: Alert[] = [
     },
     {
         id: 'R-003',
-        vehicleId: 'FW-002',
+        vehicleId: 'ABC-456DE',
         date: '2024-07-04',
         startTime: '09:00 AM',
         endTime: '05:00 PM',
@@ -170,7 +221,7 @@ export const alerts: Alert[] = [
     },
     {
         id: 'R-004',
-        vehicleId: 'FW-002',
+        vehicleId: 'ABC-456DE',
         date: '2024-07-03',
         startTime: '09:10 AM',
         endTime: '04:50 PM',
@@ -181,7 +232,7 @@ export const alerts: Alert[] = [
     },
     {
         id: 'R-005',
-        vehicleId: 'FW-003',
+        vehicleId: 'RV-789GH',
         date: '2024-07-04',
         startTime: '07:30 AM',
         endTime: '03:30 PM',
@@ -192,7 +243,7 @@ export const alerts: Alert[] = [
     },
     {
         id: 'R-006',
-        vehicleId: 'FW-004',
+        vehicleId: 'KAN-012IJ',
         date: '2024-07-04',
         startTime: '08:30 AM',
         endTime: '05:30 PM',
