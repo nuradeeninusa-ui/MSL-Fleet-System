@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
 import {
   Card,
   CardContent,
@@ -31,13 +30,9 @@ import type { VehicleStatus, Alert } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const VehicleMap = dynamic(
-  () => import('@/components/vehicle-map').then((mod) => mod.VehicleMap),
-  {
-    ssr: false,
-    loading: () => <Skeleton className="w-full aspect-[2/1] rounded-lg" />,
-  }
-);
+function MapPlaceholder() {
+    return <Skeleton className="w-full aspect-[2/1] rounded-lg" />;
+}
 
 const alertIcons: Record<Alert['type'], React.ElementType> = {
   maintenance: Wrench,
@@ -126,7 +121,7 @@ export function DashboardClient() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <VehicleMap />
+            <MapPlaceholder />
           </CardContent>
         </Card>
 
