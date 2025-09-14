@@ -1,5 +1,7 @@
 export type VehicleStatus = "active" | "idle" | "maintenance";
 
+export type RoleType = 'admin' | 'manager' | 'mechanic' | 'driver';
+
 export type Vehicle = {
   id: string;
   driver: string;

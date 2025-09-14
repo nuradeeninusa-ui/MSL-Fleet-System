@@ -9,45 +9,58 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarContent,
-  SidebarFooter,
 } from '@/components/ui/sidebar';
 import { Separator } from '@/components/ui/separator';
+import { useRole } from '@/context/role-context';
+import type { RoleType } from '@/lib/types';
+import { useMemo } from 'react';
 
-const links = [
+const allLinks = [
   {
     href: '/',
     label: 'Dashboard',
     icon: LayoutDashboard,
+    roles: ['admin', 'manager', 'mechanic', 'driver'],
   },
   {
     href: '/vehicles',
     label: 'Vehicles',
     icon: Car,
+    roles: ['admin', 'manager', 'mechanic', 'driver'],
   },
   {
     href: '/maintenance',
     label: 'Maintenance',
     icon: Wrench,
+    roles: ['admin', 'manager', 'mechanic'],
   },
   {
     href: '/fuel',
     label: 'Fuel',
     icon: Fuel,
+    roles: ['admin', 'manager', 'mechanic'],
   },
   {
     href: '/roles',
     label: 'Roles',
     icon: Users,
+    roles: ['admin', 'manager'],
   },
   {
     href: '/reports',
     label: 'Reports',
     icon: FileText,
+    roles: ['admin', 'manager'],
   },
 ];
 
 export function SidebarNav() {
   const pathname = usePathname();
+  const { role } = useRole();
+
+  const accessibleLinks = useMemo(() => {
+    return allLinks.filter(link => link.roles.includes(role));
+  }, [role]);
 
   return (
     <>
@@ -67,7 +80,7 @@ export function SidebarNav() {
       <Separator />
       <SidebarContent className="p-2">
         <SidebarMenu>
-          {links.map((link) => (
+          {accessibleLinks.map((link) => (
             <SidebarMenuItem key={link.href}>
               <SidebarMenuButton
                 asChild
