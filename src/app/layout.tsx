@@ -23,7 +23,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-body antialiased bg-card">
+      <body className="font-body antialiased bg-card" suppressHydrationWarning>
         <DashboardLayout>{children}</DashboardLayout>
       </body>
     </html>
