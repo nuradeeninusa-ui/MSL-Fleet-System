@@ -18,7 +18,7 @@ import { alerts, vehicles } from '@/lib/data';
 import { Activity, AlertTriangle, Car, Clock, FileText, Wrench, PlusCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { VehicleStatus, Alert } from '@/lib/types';
-import { MapPlaceholder } from '@/components/map-placeholder';
+import { VehicleMap } from '@/components/vehicle-map';
 import { Button } from '@/components/ui/button';
 
 const alertIcons: Record<Alert['type'], React.ElementType> = {
@@ -53,7 +53,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <Button asChild>
-            <Link href="/dashboard/reports">
+            <Link href="/reports">
               <PlusCircle className="mr-2 h-4 w-4" />
               New Report
             </Link>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <MapPlaceholder />
+            <VehicleMap />
           </CardContent>
         </Card>
 
