@@ -47,3 +47,9 @@ export type RouteLog = {
   distance: number; // miles
   deviations: number;
 };
+
+export type Role = {
+  id: string;
+  role: string;
+  responsibilities: string[];
+};

@@ -1,4 +1,4 @@
-import type { Vehicle, MaintenanceTask, Alert, RouteLog } from './types';
+import type { Vehicle, MaintenanceTask, Alert, RouteLog, Role } from './types';
 
 export const vehicles: Vehicle[] = [
   {
@@ -201,4 +201,48 @@ export const alerts: Alert[] = [
         distance: 150,
         deviations: 0,
     }
+  ];
+
+  export const roles: Role[] = [
+    {
+      id: 'role-001',
+      role: 'Fleet Manager',
+      responsibilities: [
+        'Oversee the maintenance and repair of all company vehicles.',
+        'Manage vehicle-related budgets and expenses.',
+        'Ensure compliance with all transportation regulations.',
+        'Analyze data to increase business operational efficiency.',
+        'Manage driver schedules and routes.',
+      ],
+    },
+    {
+      id: 'role-002',
+      role: 'Driver',
+      responsibilities: [
+        'Operate company vehicles in a safe and timely manner.',
+        'Perform pre- and post-trip vehicle inspections.',
+        'Log hours and maintain vehicle service records.',
+        'Report any accidents or vehicle issues to the fleet manager.',
+      ],
+    },
+    {
+      id: 'role-003',
+      role: 'Mechanic',
+      responsibilities: [
+        'Conduct routine maintenance on vehicles.',
+        'Diagnose and repair vehicle malfunctions.',
+        'Maintain a clean and safe work area.',
+        'Keep detailed records of all maintenance and repair work.',
+      ],
+    },
+    {
+      id: 'role-004',
+      role: 'Administrator',
+      responsibilities: [
+        'Manage vehicle documentation, including registrations and insurance.',
+        'Handle invoicing and billing for fleet services.',
+        'Provide administrative support to the fleet management team.',
+        'Monitor fuel consumption and mileage reports.',
+      ],
+    },
   ];

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Car, FileText, Fuel, LayoutDashboard, Wrench } from 'lucide-react';
+import { Car, FileText, Fuel, LayoutDashboard, Wrench, Users } from 'lucide-react';
 import {
   SidebarHeader,
   SidebarMenu,
@@ -33,6 +33,11 @@ const links = [
     href: '/dashboard/fuel',
     label: 'Fuel',
     icon: Fuel,
+  },
+  {
+    href: '/dashboard/roles',
+    label: 'Roles',
+    icon: Users,
   },
   {
     href: '/dashboard/reports',
