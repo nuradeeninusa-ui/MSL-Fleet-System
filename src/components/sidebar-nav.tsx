@@ -11,32 +11,31 @@ import {
   SidebarContent,
   SidebarFooter,
 } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 
 const links = [
   {
-    href: '/',
-    label: 'dashboard',
+    href: '/dashboard',
+    label: 'Dashboard',
     icon: LayoutDashboard,
   },
   {
-    href: '/vehicles',
+    href: '/dashboard/vehicles',
     label: 'Vehicles',
     icon: Car,
   },
   {
-    href: '/maintenance',
+    href: '/dashboard/maintenance',
     label: 'Maintenance',
     icon: Wrench,
   },
   {
-    href: '/fuel',
+    href: '/dashboard/fuel',
     label: 'Fuel',
     icon: Fuel,
   },
   {
-    href: '/reports',
+    href: '/dashboard/reports',
     label: 'Reports',
     icon: FileText,
   },
@@ -67,11 +66,7 @@ export function SidebarNav() {
             <SidebarMenuItem key={link.href}>
               <SidebarMenuButton
                 asChild
-                isActive={
-                  link.href === '/'
-                    ? pathname === link.href
-                    : pathname.startsWith(link.href)
-                }
+                isActive={pathname.startsWith(link.href)}
                 tooltip={link.label}
               >
                 <Link href={link.href}>
@@ -83,9 +78,6 @@ export function SidebarNav() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <SidebarFooter className="p-2">
-        <Button variant="outline">Help Center</Button>
-      </SidebarFooter>
     </>
   );
 }

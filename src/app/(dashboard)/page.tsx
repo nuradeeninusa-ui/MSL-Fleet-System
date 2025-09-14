@@ -53,7 +53,7 @@ export default function DashboardPage() {
           </p>
         </div>
         <Button asChild>
-            <Link href="/reports">
+            <Link href="/dashboard/reports">
               <PlusCircle className="mr-2 h-4 w-4" />
               New Report
             </Link>

@@ -128,6 +128,20 @@ const SidebarProvider = React.forwardRef<
       }),
       [state, open, setOpen, isMobile, openMobile, setOpenMobile, toggleSidebar]
     )
+    
+    React.useEffect(() => {
+      if (isMobile) {
+        const handleOutsideClick = (event: MouseEvent) => {
+          if (openMobile && ! (event.target as HTMLElement).closest('[data-sidebar="sidebar"]')) {
+            setOpenMobile(false)
+          }
+        }
+        document.addEventListener('mousedown', handleOutsideClick)
+        return () => {
+          document.removeEventListener('mousedown', handleOutsideClick)
+        }
+      }
+    }, [isMobile, openMobile, setOpenMobile])
 
     return (
       <SidebarContext.Provider value={contextValue}>

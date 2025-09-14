@@ -41,7 +41,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
     <div className="space-y-6">
        <div className="flex items-center gap-4">
         <Button asChild variant="outline" size="icon">
-          <Link href="/vehicles">
+          <Link href="/dashboard/vehicles">
             <ArrowLeft className="h-4 w-4" />
             <span className="sr-only">Back to vehicles</span>
           </Link>

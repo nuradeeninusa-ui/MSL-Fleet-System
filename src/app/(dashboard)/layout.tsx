@@ -12,7 +12,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider defaultOpen={true}>
+    <SidebarProvider>
       <div className="min-h-screen">
         <Sidebar>
           <SidebarNav />
@@ -20,7 +20,7 @@ export default function DashboardLayout({
         <SidebarInset className="flex flex-col">
           <Header />
           <main className="flex-1 px-4 sm:px-6 lg:px-8 overflow-auto">
-            {children}
+            <div className="py-8">{children}</div>
           </main>
         </SidebarInset>
       </div>
