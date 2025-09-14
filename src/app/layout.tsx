@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import DashboardLayout from './(dashboard)/layout';
 
 export const metadata: Metadata = {
-  title: 'FleetWise',
+  title: 'MSLfleet',
   description: 'Intelligent Fleet Management System',
 };
 
