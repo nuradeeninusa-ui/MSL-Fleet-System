@@ -25,6 +25,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-card" suppressHydrationWarning>
         <DashboardLayout>{children}</DashboardLayout>
+        <Toaster />
       </body>
     </html>
   );
