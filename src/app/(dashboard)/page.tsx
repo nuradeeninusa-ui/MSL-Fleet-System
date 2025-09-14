@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import {
   Card,
   CardContent,
@@ -14,11 +15,19 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { alerts, vehicles } from '@/lib/data';
-import { Activity, AlertTriangle, Car, Plus, Wrench } from 'lucide-react';
+import { Activity, AlertTriangle, Car, Clock, FileText, Wrench } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import type { VehicleStatus } from '@/lib/types';
+import type { VehicleStatus, Alert } from '@/lib/types';
 import { MapPlaceholder } from '@/components/map-placeholder';
 import { Button } from '@/components/ui/button';
+
+const alertIcons: Record<Alert['type'], React.ElementType> = {
+    maintenance: Wrench,
+    deviation: AlertTriangle,
+    speeding: Activity,
+    stop: Car,
+};
+  
 
 export default function DashboardPage() {
   const stats = {
@@ -43,9 +52,11 @@ export default function DashboardPage() {
             A quick overview of your fleet's status.
           </p>
         </div>
-        <Button>
-          <Plus className="mr-2 h-4 w-4" />
-          New Report
+        <Button asChild>
+          <Link href="/reports">
+            <FileText className="mr-2 h-4 w-4" />
+            View Reports
+          </Link>
         </Button>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -70,7 +81,7 @@ export default function DashboardPage() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Idle</CardTitle>
-            <Car className="h-4 w-4 text-muted-foreground" />
+            <Clock className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{stats.idle}</div>
@@ -116,19 +127,22 @@ export default function DashboardPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {alerts.map((alert) => (
-                  <TableRow key={alert.id}>
-                    <TableCell className="font-medium">
-                      {alert.vehicleId}
-                    </TableCell>
-                    <TableCell>
-                      <div className="flex items-center gap-2">
-                        <AlertTriangle className="h-4 w-4 text-destructive" />
-                        <span>{alert.message}</span>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {alerts.map((alert) => {
+                  const Icon = alertIcons[alert.type] || AlertTriangle;
+                  return (
+                    <TableRow key={alert.id}>
+                      <TableCell className="font-medium">
+                        {alert.vehicleId}
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center gap-2">
+                          <Icon className="h-4 w-4 text-destructive" />
+                          <span>{alert.message}</span>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </CardContent>
