@@ -32,7 +32,7 @@ import {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Vehicle ID</TableHead>
+                <TableHead>Number Plate</TableHead>
                 <TableHead>Driver</TableHead>
                 <TableHead>Last Service</TableHead>
                 <TableHead>Next Service</TableHead>
@@ -44,7 +44,7 @@ import {
                 const vehicle = getVehicleById(task.vehicleId);
                 return (
                   <TableRow key={task.id}>
-                    <TableCell className="font-medium">{task.vehicleId}</TableCell>
+                    <TableCell className="font-medium">{vehicle?.licensePlate || 'N/A'}</TableCell>
                     <TableCell>{vehicle?.driver || 'N/A'}</TableCell>
                     <TableCell>
                         <div>{new Date(task.lastServiceDate).toLocaleDateString()}</div>

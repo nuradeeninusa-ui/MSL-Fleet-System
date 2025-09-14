@@ -15,7 +15,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { alerts, vehicles } from '@/lib/data';
-import { Activity, AlertTriangle, Car, Clock, FileText, Wrench } from 'lucide-react';
+import { Activity, AlertTriangle, Car, Clock, FileText, Wrench, PlusCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { VehicleStatus, Alert } from '@/lib/types';
 import { MapPlaceholder } from '@/components/map-placeholder';
@@ -53,11 +53,11 @@ export default function DashboardPage() {
           </p>
         </div>
         <Button asChild>
-          <Link href="/reports">
-            <FileText className="mr-2 h-4 w-4" />
-            View Reports
-          </Link>
-        </Button>
+            <Link href="/reports">
+              <PlusCircle className="mr-2 h-4 w-4" />
+              New Report
+            </Link>
+          </Button>
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -128,21 +128,22 @@ export default function DashboardPage() {
               </TableHeader>
               <TableBody>
                 {alerts.map((alert) => {
-                  const Icon = alertIcons[alert.type] || AlertTriangle;
-                  return (
-                    <TableRow key={alert.id}>
-                      <TableCell className="font-medium">
-                        {alert.vehicleId}
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center gap-2">
-                          <Icon className="h-4 w-4 text-destructive" />
-                          <span>{alert.message}</span>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  );
-                })}
+                    const Icon = alertIcons[alert.type] || AlertTriangle;
+                    const vehicle = vehicles.find(v => v.id === alert.vehicleId);
+                    return (
+                      <TableRow key={alert.id}>
+                        <TableCell className="font-medium">
+                          {vehicle?.licensePlate || alert.vehicleId}
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex items-center gap-2">
+                            <Icon className="h-4 w-4 text-destructive" />
+                            <span>{alert.message}</span>
+                          </div>
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
               </TableBody>
             </Table>
           </CardContent>
@@ -156,7 +157,7 @@ export default function DashboardPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Vehicle ID</TableHead>
+                <TableHead>Number Plate</TableHead>
                 <TableHead>Driver</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Location</TableHead>
@@ -166,7 +167,7 @@ export default function DashboardPage() {
             <TableBody>
               {vehicles.map((vehicle) => (
                 <TableRow key={vehicle.id}>
-                  <TableCell className="font-medium">{vehicle.id}</TableCell>
+                  <TableCell className="font-medium">{vehicle.licensePlate}</TableCell>
                   <TableCell>{vehicle.driver}</TableCell>
                   <TableCell>
                      <div className="flex items-center gap-2">

@@ -48,7 +48,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
         </Button>
         <div>
             <h1 className="text-2xl font-bold tracking-tight">
-                Vehicle Details: {vehicle.id}
+                Vehicle Details: {vehicle.licensePlate}
             </h1>
             <p className="text-muted-foreground">
                 Detailed information for {vehicle.make} {vehicle.model}.
@@ -94,7 +94,7 @@ export default function VehicleDetailPage({ params }: { params: { id: string } }
             <Separator />
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-sm">
                 <div className="space-y-1">
-                    <p className="text-muted-foreground">License Plate</p>
+                    <p className="text-muted-foreground">Number Plate</p>
                     <p className="font-mono">{vehicle.licensePlate}</p>
                 </div>
                 <div className="space-y-1">

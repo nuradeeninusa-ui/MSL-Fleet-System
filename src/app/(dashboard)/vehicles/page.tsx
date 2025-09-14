@@ -39,10 +39,9 @@ import {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Vehicle ID</TableHead>
+                <TableHead>Number Plate</TableHead>
                 <TableHead>Driver</TableHead>
                 <TableHead>Model</TableHead>
-                <TableHead>License Plate</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Location</TableHead>
                 <TableHead className="text-right">Odometer</TableHead>
@@ -52,10 +51,9 @@ import {
             <TableBody>
               {vehicles.map((vehicle) => (
                 <TableRow key={vehicle.id}>
-                  <TableCell className="font-medium">{vehicle.id}</TableCell>
+                  <TableCell className="font-medium">{vehicle.licensePlate}</TableCell>
                   <TableCell>{vehicle.driver}</TableCell>
                   <TableCell>{vehicle.make} {vehicle.model}</TableCell>
-                  <TableCell>{vehicle.licensePlate}</TableCell>
                   <TableCell>
                     <Badge variant="outline" className={cn('capitalize', statusBadgeClasses[vehicle.status])}>
                       {vehicle.status}
