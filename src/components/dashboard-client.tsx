@@ -157,8 +157,8 @@ export function DashboardClient() {
         </Card>
       </div>
 
-      <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+      <div className="grid gap-8 md:grid-cols-2">
+        <Card>
           <CardHeader>
             <CardTitle>Nationwide Vehicle Distribution</CardTitle>
             <CardDescription>
@@ -170,7 +170,7 @@ export function DashboardClient() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-3">
+        <Card>
           <CardHeader>
             <CardTitle>Recent Alerts</CardTitle>
             <CardDescription>
