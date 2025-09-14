@@ -24,15 +24,60 @@ import {
   Clock,
   Wrench,
   PlusCircle,
+  MapPin,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { VehicleStatus, Alert } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from './ui/tooltip';
 
-function MapPlaceholder() {
-    return <Skeleton className="w-full aspect-[2/1] rounded-lg" />;
-}
+function StaticMap() {
+    // A rough bounding box for Nigeria
+    const latMin = 4.27;
+    const latMax = 13.9;
+    const lngMin = 2.67;
+    const lngMax = 14.67;
+  
+    const latRange = latMax - latMin;
+    const lngRange = lngMax - lngMin;
+  
+    const getPosition = (lat: number, lng: number) => {
+      const top = ((latMax - lat) / latRange) * 100;
+      const left = ((lng - lngMin) / lngRange) * 100;
+      return { top: `${top}%`, left: `${left}%` };
+    };
+  
+    return (
+        <TooltipProvider>
+            <div className="w-full aspect-[2/1] bg-muted rounded-lg relative overflow-hidden">
+                {/* You can replace this with a static map image if you have one */}
+                <div className="absolute inset-0 bg-muted/50"></div>
+                
+                {vehicles.map((vehicle) => {
+                    const { top, left } = getPosition(vehicle.location.lat, vehicle.location.lng);
+                    return (
+                        <Tooltip key={vehicle.id}>
+                            <TooltipTrigger asChild>
+                                <div
+                                    className="absolute w-3 h-3 -translate-x-1/2 -translate-y-1/2"
+                                    style={{ top, left }}
+                                >
+                                    <div className="absolute inset-0 rounded-full bg-primary opacity-50 animate-ping"></div>
+                                    <div className="relative w-full h-full rounded-full bg-primary border-2 border-primary-foreground"></div>
+                                </div>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p className='font-bold'>{vehicle.licensePlate}</p>
+                                <p className='text-muted-foreground'>{vehicle.location.address}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    );
+                })}
+            </div>
+        </TooltipProvider>
+    );
+  }
 
 const alertIcons: Record<Alert['type'], React.ElementType> = {
   maintenance: Wrench,
@@ -121,7 +166,7 @@ export function DashboardClient() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <MapPlaceholder />
+            <StaticMap />
           </CardContent>
         </Card>
 
